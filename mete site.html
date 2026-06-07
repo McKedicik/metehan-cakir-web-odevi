@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<!-- saved from url=(0053)file:///C:/Users/can76/AppData/Local/Temp/nonA28D.htm -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="Generator" content="EditPlus®">
+  <meta name="Author" content="">
+  <meta name="Keywords" content="">
+  <meta name="Description" content="">
+  <title>Document</title>
+ </head>
+ <body>
+  
+
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waferland | Çıtır Waffle ve Tatlı Rüyalar</title>
+    <link rel="stylesheet" href="./mete site_files/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./mete site_files/css2" rel="stylesheet">
+    <style>
+        /* --- Temel Ayarlar ve Neon Renk Paleti --- */
+        :root {
+            --primary: #0A0A0A; /* Derin Siyah */
+            --card-bg: #141414; /* Koyu Gri Kartlar */
+            --neon-waffle: #FFC107; /* Altın Sarısı Neon */
+            --neon-berry: #FF2A7A; /* Çilek Pembesi Neon */
+            --text-light: #EEEEEE;
+            --text-muted: #A0A0A0;
+            --transition: 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- Üst Menü (Navbar) --- */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--neon-waffle);
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.3);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: var(--neon-waffle);
+            text-decoration: none;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255, 193, 7, 0.6), 0 0 20px rgba(255, 193, 7, 0.3);
+            transition: var(--transition);
+        }
+
+        .logo span {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-berry);
+            text-shadow: 0 0 10px rgba(255, 42, 122, 0.6), 0 0 20px rgba(255, 42, 122, 0.3);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--neon-waffle);
+            text-shadow: 0 0 8px rgba(255, 193, 7, 0.8);
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .orders-btn {
+            background: transparent;
+            color: var(--neon-waffle);
+            border: 2px solid var(--neon-waffle);
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 0 10px rgba(255, 193, 7, 0.2);
+        }
+
+        .orders-btn:hover {
+            background: var(--neon-waffle);
+            color: var(--primary);
+            box-shadow: 0 0 20px rgba(255, 193, 7, 0.8);
+        }
+
+        .rez-btn {
+            background: transparent;
+            color: var(--neon-berry);
+            border: 2px solid var(--neon-berry);
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: var(--transition);
+            box-shadow: 0 0 10px rgba(255, 42, 122, 0.2);
+        }
+
+        .rez-btn:hover {
+            background: var(--neon-berry);
+            color: var(--primary);
+            box-shadow: 0 0 20px rgba(255, 42, 122, 0.8);
+            transform: scale(1.05);
+        }
+
+        /* --- Siparişlerim Yan Menü (Sidebar) --- */
+        .orders-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100%;
+            background: #111;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.8);
+            z-index: 3000;
+            transition: right 0.4s cubic-bezier(0.075, 0.82, 0.165, 1);
+            border-left: 2px solid var(--neon-waffle);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .orders-sidebar.active {
+            right: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+        }
+
+        .sidebar-header h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-waffle);
+            font-size: 1.5rem;
+        }
+
+        .close-sidebar {
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-sidebar:hover {
+            color: var(--neon-berry);
+        }
+
+        .cart-items-container {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--neon-berry);
+        }
+
+        .cart-item-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-title {
+            font-weight: 700;
+        }
+
+        .cart-item-details {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .sidebar-footer {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+
+        .total-price-box {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--neon-waffle);
+            color: var(--primary);
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .checkout-btn:hover {
+            box-shadow: 0 0 15px var(--neon-waffle);
+        }
+
+        /* --- Slider Alanı --- */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 3;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .slide-content h1 {
+            font-size: 4rem;
+            color: var(--neon-waffle);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(255, 193, 7, 0.7);
+        }
+
+        .slide-content p {
+            font-size: 1.4rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 193, 7, 0.2);
+            color: var(--neon-waffle);
+            border: 1px solid var(--neon-waffle);
+            font-size: 20px;
+            border-radius: 50%;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .prev:hover, .next:hover {
+            background-color: var(--neon-waffle);
+            color: var(--primary);
+            box-shadow: 0 0 15px var(--neon-waffle);
+        }
+
+        .prev { left: 30px; }
+        .next { right: 30px; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 12px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background-color: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active {
+            background-color: var(--neon-berry);
+            box-shadow: 0 0 10px var(--neon-berry);
+            transform: scale(1.3);
+        }
+
+        /* --- Menü Bölümü --- */
+        .menu-section {
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title span {
+            color: var(--neon-berry);
+            text-shadow: 0 0 15px rgba(255, 42, 122, 0.5);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .tab-btn {
+            padding: 12px 35px;
+            background-color: #1a1a1a;
+            color: var(--text-light);
+            border: 1px solid #333;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background-color: transparent;
+            color: var(--neon-waffle);
+            border-color: var(--neon-waffle);
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.4);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #222;
+            display: none;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s;
+        }
+
+        .card.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card.waffle:hover { border-color: var(--neon-berry); box-shadow: 0 0 20px rgba(255, 42, 122, 0.3); }
+        .card.milkshake:hover { border-color: var(--neon-waffle); box-shadow: 0 0 20px rgba(255, 193, 7, 0.3); }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.1);
+        }
+
+        .card-body {
+            padding: 25px;
+            text-align: left;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-light);
+        }
+
+        .waffle .card-title { color: #FF7BA9; } 
+        .milkshake .card-title { color: #FFE082; } 
+
+        .price-tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .waffle .price-tag { color: var(--neon-berry); border-color: rgba(255, 42, 122, 0.4); text-shadow: 0 0 5px var(--neon-berry); }
+        .milkshake .price-tag { color: var(--neon-waffle); border-color: rgba(255, 193, 7, 0.4); text-shadow: 0 0 5px var(--neon-waffle); }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            min-height: 45px;
+        }
+
+        /* --- Sipariş Sipariş Kontrolleri --- */
+        .order-controls {
+            border-top: 1px solid #222;
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        .control-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .control-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .control-group label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+
+        .order-select, .order-input {
+            width: 100%;
+            padding: 8px;
+            background: #222;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .order-select:focus, .order-input:focus {
+            border-color: var(--neon-waffle);
+        }
+
+        .live-total {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 10px;
+            text-align: right;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 2px solid;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+        }
+
+        .waffle .add-to-cart-btn {
+            color: var(--neon-berry);
+            border-color: var(--neon-berry);
+        }
+        .waffle .add-to-cart-btn:hover {
+            background: var(--neon-berry);
+            color: #fff;
+            box-shadow: 0 0 10px var(--neon-berry);
+        }
+
+        .milkshake .add-to-cart-btn {
+            color: var(--neon-waffle);
+            border-color: var(--neon-waffle);
+        }
+        .milkshake .add-to-cart-btn:hover {
+            background: var(--neon-waffle);
+            color: var(--primary);
+            box-shadow: 0 0 10px var(--neon-waffle);
+        }
+
+        /* --- BONUS ALAN: Kendi Waffle'ını Tasarla Ünitesi --- */
+        .diy-section {
+            background: #0e0e0e;
+            padding: 60px 5%;
+            text-align: center;
+            border-top: 1px solid #1f1f1f;
+        }
+        .diy-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px dashed var(--neon-waffle);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.1);
+        }
+        .diy-options {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .diy-chip {
+            padding: 8px 16px;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .diy-chip.active {
+            background: var(--neon-waffle);
+            color: var(--primary);
+            font-weight: bold;
+            box-shadow: 0 0 10px var(--neon-waffle);
+        }
+        .diy-preview {
+            background: #0a0a0a;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-weight: 600;
+            color: var(--neon-berry);
+        }
+
+        /* --- İletişim Alanı --- */
+        .contact-section {
+            background-color: #0F0F0F;
+            padding: 80px 5%;
+            border-top: 1px solid #222;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-container h2 {
+            font-size: 2.5rem;
+            color: var(--neon-waffle);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255, 193, 7, 0.4);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .contact-item {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #1f1f1f;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .contact-item i {
+            font-size: 1.8rem;
+            color: var(--neon-berry);
+            text-shadow: 0 0 8px var(--neon-berry);
+            width: 40px;
+            text-align: center;
+        }
+
+        .contact-item-text h4 {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+
+        .contact-item-text p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- Pop-up Modalı (Rezervasyon Ekranı) --- */
+        .modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: #141414;
+            border: 2px solid var(--neon-berry);
+            box-shadow: 0 0 30px rgba(255, 42, 122, 0.4);
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.4s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 2rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--neon-berry);
+        }
+
+        .modal-content h3 {
+            font-size: 2rem;
+            color: var(--neon-waffle);
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: #222;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--neon-berry);
+            outline: none;
+            box-shadow: 0 0 8px rgba(255, 42, 122, 0.5);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--neon-berry);
+            color: #fff;
+            border: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 0 15px var(--neon-berry);
+            transform: translateY(-2px);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #050505;
+            color: #555;
+            border-top: 1px solid #111;
+            margin-top: auto;
+        }      
+    </style>
+
+
+
+    <header>
+        <a href="file:///C:/Users/can76/AppData/Local/Temp/nonA28D.htm#" class="logo">Wafer<span>land</span></a>
+        <nav>
+            <ul>
+                <li><a href="file:///C:/Users/can76/AppData/Local/Temp/nonA28D.htm#home">Ana Sayfa</a></li>
+                <li><a href="file:///C:/Users/can76/AppData/Local/Temp/nonA28D.htm#menu">Menü</a></li>
+                <li><a href="file:///C:/Users/can76/AppData/Local/Temp/nonA28D.htm#contact">İletişim</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="orders-btn" onclick="toggleSidebar()"><i class="fa-solid fa-basket-shopping"></i> Siparişlerim (<span id="nav-total">0 ₺</span>)</button>
+                <button class="rez-btn" onclick="openModal()">Rezervasyon Yap</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Siparişlerim Yan Menüsü -->
+    <div id="ordersSidebar" class="orders-sidebar">
+        <div class="sidebar-header">
+            <h3>Siparişlerim</h3>
+            <span class="close-sidebar" onclick="toggleSidebar()">×</span>
+        </div>
+        <div class="cart-items-container" id="cartItems">
+            <p style="color: var(--text-muted); text-align: center; margin-top: 20px;">Henüz sipariş eklenmedi.</p>
+        </div>
+        <div class="sidebar-footer">
+            <div class="total-price-box">
+                <span>Toplam Tutar:</span>
+                <span id="sidebar-total">0 ₺</span>
+            </div>
+            <button class="checkout-btn" onclick="completeOrder()">Siparişi Onayla</button>
+        </div>
+    </div>
+
+    <section id="home" class="slider-container">
+        <button class="prev" onclick="plusSlides(-1)">❮</button>
+        <button class="next" onclick="plusSlides(1)">❯</button>
+
+        <div class="slide" style="background-image: url(&#39;https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&amp;fit=crop&amp;w=1920&amp;q=80&#39;);">
+            <div class="slide-content">
+                <h1>Waferland Dünyası</h1>
+                <p>Orijinal Belçika hamuru ve taptaze meyvelerin muhteşem buluşması.</p>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url(&#39;https://images.unsplash.com/photo-1584776296944-ab6fb57b0bdd?auto=format&amp;fit=crop&amp;w=1920&amp;q=80&#39;);">
+            <div class="slide-content">
+                <h1>Altın Sarısı Çıtır Lezzet</h1>
+                <p>Her lokmada ayrı bir mutluluk saklı. Tam istediğin malzemelerle.</p>
+            </div>
+        </div>
+
+        <div class="slide active" style="background-image: url(&#39;https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&amp;fit=crop&amp;w=1920&amp;q=80&#39;);">
+            <div class="slide-content">
+                <h1>Yoğun Milkshake Serinliği</h1>
+                <p>Waffle keyfini ikiye katlayacak buz gibi, yoğun kıvamlı milkshake çeşitleri.</p>
+            </div>
+        </div>
+
+        <div class="slider-dots">
+            <div class="dot" onclick="currentSlide(0)"></div>
+            <div class="dot" onclick="currentSlide(1)"></div>
+            <div class="dot active" onclick="currentSlide(2)"></div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">Menümüzü <span>Keşfedin</span></h2>
+        
+        <div class="menu-tabs">
+            <button class="tab-btn" onclick="filterMenu(&#39;all&#39;)">Hepsi</button>
+            <button class="tab-btn" onclick="filterMenu(&#39;waffle&#39;)">Wafflelar</button>
+            <button class="tab-btn" onclick="filterMenu(&#39;milkshake&#39;)">Milkshakeler</button>
+        </div>
+
+        <div class="menu-grid">
+            <div class="card waffle show" data-base-price="160">
+                <div class="card-img-wrapper">
+                    <img src="./mete site_files/photo-1504754524776-8f4f37790ca0" alt="Klasik Belçika" class="card-img">
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3 class="card-title">Klasik Çilek</h3>
+                        <span class="price-tag">160 ₺</span>
+                    </div>
+                    <p class="card-desc">Pudra şekeri, taze dağ çilekleri ve orijinal akçaağaç şurubu ile çıtır klasik lezzet.</p>
+                    <div class="order-controls">
+                        <div class="control-row">
+                            <div class="control-group">
+                                <label>Porsiyon</label>
+                                <select class="order-select" onchange="updateCardTotal(this)">
+                                    <option value="1">1 Porsiyon</option>
+                                    <option value="1.5">1.5 Porsiyon</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label>Adet</label>
+                                <input type="number" class="order-input" value="1" min="1" oninput="updateCardTotal(this)">
+                            </div>
+                        </div>
+                        <div class="live-total">Toplam: <span>160 ₺</span></div>
+                        <button class="add-to-cart-btn" onclick="addToCart(this, &#39;Klasik Çilek&#39;)">Siparişe Ekle</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card waffle show" data-base-price="210">
+                <div class="card-img-wrapper">
+                    <img src="./mete site_files/photo-1584776296944-ab6fb57b0bdd" alt="Çikolata Şelalesi" class="card-img">
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3 class="card-title">Çikolata Rüya</h3>
+                        <span class="price-tag">210 ₺</span>
+                    </div>
+                    <p class="card-desc">Erimiş sıcak Belçika çikolatası, organik muz dilimleri ve bol Antep fıstığı.</p>
+                    <div class="order-controls">
+                        <div class="control-row">
+                            <div class="control-group">
+                                <label>Porsiyon</label>
+                                <select class="order-select" onchange="updateCardTotal(this)">
+                                    <option value="1">1 Porsiyon</option>
+                                    <option value="1.5">1.5 Porsiyon</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label>Adet</label>
+                                <input type="number" class="order-input" value="1" min="1" oninput="updateCardTotal(this)">
+                            </div>
+                        </div>
+                        <div class="live-total">Toplam: <span>210 ₺</span></div>
+                        <button class="add-to-cart-btn" onclick="addToCart(this, &#39;Çikolata Rüya&#39;)">Siparişe Ekle</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card waffle show" data-base-price="230">
+                <div class="card-img-wrapper">
+                    <img src="./mete site_files/photo-1488477181946-6428a0291777" alt="Orman Meyveli Waffle" class="card-img">
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3 class="card-title">Orman Esintisi</h3>
+                        <span class="price-tag">230 ₺</span>
+                    </div>
+                    <p class="card-desc">Yaban mersini, böğürtlen, özel beyaz çikolata sosu ve vanilyalı dondurma dolgusu.</p>
+                    <div class="order-controls">
+                        <div class="control-row">
+                            <div class="control-group">
+                                <label>Porsiyon</label>
+                                <select class="order-select" onchange="updateCardTotal(this)">
+                                    <option value="1">1 Porsiyon</option>
+                                    <option value="1.5">1.5 Porsiyon</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label>Adet</label>
+                                <input type="number" class="order-input" value="1" min="1" oninput="updateCardTotal(this)">
+                            </div>
+                        </div>
+                        <div class="live-total">Toplam: <span>230 ₺</span></div>
+                        <button class="add-to-cart-btn" onclick="addToCart(this, &#39;Orman Esintisi&#39;)">Siparişe Ekle</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card milkshake show" data-base-price="110">
+                <div class="card-img-wrapper">
+                    <img src="./mete site_files/photo-1579954115545-a95591f28bfc" alt="Çilekli Milkshake" class="card-img">
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3 class="card-title">Çilekli Pembe</h3>
+                        <span class="price-tag">110 ₺</span>
+                    </div>
+                    <p class="card-desc">Gerçek çilek taneleri, özel İtalyan vanilyalı dondurma ve süt kreması.</p>
+                    <div class="order-controls">
+                        <div class="control-row">
+                            <div class="control-group">
+                                <label>Porsiyon</label>
+                                <select class="order-select" onchange="updateCardTotal(this)">
+                                    <option value="1">1 Porsiyon</option>
+                                    <option value="1.5">1.5 Porsiyon</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label>Adet</label>
+                                <input type="number" class="order-input" value="1" min="1" oninput="updateCardTotal(this)">
+                            </div>
+                        </div>
+                        <div class="live-total">Toplam: <span>110 ₺</span></div>
+                        <button class="add-to-cart-btn" onclick="addToCart(this, &#39;Çilekli Pembe&#39;)">Siparişe Ekle</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card milkshake show" data-base-price="115">
+                <div class="card-img-wrapper">
+                    <img src="./mete site_files/photo-1572490122747-3968b75cc699" alt="Çikolatalı Milkshake" class="card-img">
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3 class="card-title">Kremalı Çikolata</h3>
+                        <span class="price-tag">115 ₺</span>
+                    </div>
+                    <p class="card-desc">Yoğun bitter çikolata sosu, süsleme fındıkları ve enfes İsviçre süt kreması.</p>
+                    <div class="order-controls">
+                        <div class="control-row">
+                            <div class="control-group">
+                                <label>Porsiyon</label>
+                                <select class="order-select" onchange="updateCardTotal(this)">
+                                    <option value="1">1 Porsiyon</option>
+                                    <option value="1.5">1.5 Porsiyon</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label>Adet</label>
+                                <input type="number" class="order-input" value="1" min="1" oninput="updateCardTotal(this)">
+                            </div>
+                        </div>
+                        <div class="live-total">Toplam: <span>115 ₺</span></div>
+                        <button class="add-to-cart-btn" onclick="addToCart(this, &#39;Kremalı Çikolata&#39;)">Siparişe Ekle</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card milkshake show" data-base-price="120">
+                <div class="card-img-wrapper">
+                    <img src="./mete site_files/photo-1541658016709-82535e94bc69" alt="Karamelli Milkshake" class="card-img">
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3 class="card-title">Karamel Gold</h3>
+                        <span class="price-tag">120 ₺</span>
+                    </div>
+                    <p class="card-desc">Kavrulmuş karamel parçaları, tuzlu karamel sosu ve yoğun dondurma kıvamı.</p>
+                    <div class="order-controls">
+                        <div class="control-row">
+                            <div class="control-group">
+                                <label>Porsiyon</label>
+                                <select class="order-select" onchange="updateCardTotal(this)">
+                                    <option value="1">1 Porsiyon</option>
+                                    <option value="1.5">1.5 Porsiyon</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label>Adet</label>
+                                <input type="number" class="order-input" value="1" min="1" oninput="updateCardTotal(this)">
+                            </div>
+                        </div>
+                        <div class="live-total">Toplam: <span>120 ₺</span></div>
+                        <button class="add-to-cart-btn" onclick="addToCart(this, &#39;Karamel Gold&#39;)">Siparişe Ekle</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="diy-section">
+        <div class="diy-container">
+            <h3 style="color: var(--neon-waffle); font-size: 1.8rem; text-transform: uppercase; margin-bottom: 10px;">🎨 Kendi Rüyanı Tasarla</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Malzemelerini seç, senin için hazırlayalım!</p>
+            
+            <div class="diy-options">
+                <span class="diy-chip" onclick="toggleDiy(this, &#39;Çilek&#39;)">🍓 Çilek</span>
+                <span class="diy-chip" onclick="toggleDiy(this, &#39;Muz&#39;)">🍌 Muz</span>
+                <span class="diy-chip" onclick="toggleDiy(this, &#39;Kivi&#39;)">🥝 Kivi</span>
+                <span class="diy-chip" onclick="toggleDiy(this, &#39;Belçika Çikolatası&#39;)">🍫 Siyah Çikolata</span>
+                <span class="diy-chip" onclick="toggleDiy(this, &#39;Beyaz Çikolata&#39;)">🥛 Beyaz Çikolata</span>
+                <span class="diy-chip" onclick="toggleDiy(this, &#39;Antep Fıstığı&#39;)">🟢 Antep Fıstığı</span>
+            </div>
+
+            <div class="diy-preview" id="diyDisplay">
+                Seçilen Malzemeler: Klasik Waffle Hamuru
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <h2>İletişim &amp; Konum</h2>
+            <p style="color: var(--text-muted)">Rezervasyonunuzu yukarıdaki butondan yapabilir veya doğrudan mekanimizi ziyaret edebilirsiniz.</p>
+            
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div class="contact-item-text">
+                        <h4>Adres</h4>
+                        <p>Waferland Lezzet Caddesi, No: 45 / Ankara</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div class="contact-item-text">
+                        <h4>Telefon</h4>
+                        <p>+90 (541) 446 16 55</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div class="contact-item-text">
+                        <h4>E-posta</h4>
+                        <p>info@waferland.com.tr</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <div class="contact-item-text">
+                        <h4>Çalışma Saatleri</h4>
+                        <p>Her gün: 09:00 - 00:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">×</span>
+            <h3>Masa Rezervasyonu</h3>
+            <form onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label for="name">Adınız Soyadınız</label>
+                    <input type="text" id="name" required="" placeholder="Örn: Ahmet Yılmaz">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefon Numaranız</label>
+                    <input type="tel" id="phone" required="" placeholder="Örn: 0555...">
+                </div>
+                <div class="form-group">
+                    <label for="count">Kişi Sayısı</label>
+                    <select id="count">
+                        <option value="1">1 Kişi</option>
+                        <option value="2" selected="">2 Kişi</option>
+                        <option value="4">4 Kişi</option>
+                        <option value="6">6+ Kişi</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="datetime">Tarih ve Saat</label>
+                    <input type="datetime-local" id="datetime" required="">
+                </div>
+                <button type="submit" class="submit-btn">Rezervasyonu Tamamla</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© Web editörü ödevidir. Bu site gerçek değildir.</p>
+    </footer>
+
+    <script>
+        /* --- 1. Slider Kodları --- */
+        let slideIndex = 0;
+        const slides = document.querySelectorAll(".slide");
+        const dots = document.querySelectorAll(".dot");
+
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            slideIndex += n;
+            showSlides(slideIndex);
+        }
+
+        function currentSlide(n) {
+            slideIndex = n;
+            showSlides(slideIndex);
+        }
+
+        function showSlides(n) {
+            if (n >= slides.length) { slideIndex = 0; }
+            if (n < 0) { slideIndex = slides.length - 1; }
+            
+            slides.forEach(slide => slide.classList.remove("active"));
+            dots.forEach(dot => dot.classList.remove("active"));
+            
+            slides[slideIndex].classList.add("active");
+            dots[slideIndex].classList.add("active");
+        }
+
+        /* --- 2. Menü Filtreleme Kodları --- */
+        filterMenu('all');
+
+        function filterMenu(category) {
+            const cards = document.querySelectorAll('.card');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            if(window.event && window.event.currentTarget) {
+                window.event.currentTarget.classList.add('active');
+            }
+
+            cards.forEach(card => {
+                card.classList.remove('show');
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.classList.add('show');
+                }
+            });
+        }
+
+        /* --- 3. İnteraktif Tasarım Modülü (DIY Waffle) --- */
+        let selectedIngredients = [];
+        function toggleDiy(element, ingredient) {
+            element.classList.toggle('active');
+            if(selectedIngredients.includes(ingredient)) {
+                selectedIngredients = selectedIngredients.filter(item => item !== ingredient);
+            } else {
+                selectedIngredients.push(ingredient);
+            }
+            
+            const display = document.getElementById("diyDisplay");
+            if(selectedIngredients.length > 0) {
+                display.innerHTML = "Seçilen Malzemeler: Klasik Hamur + " + selectedIngredients.join(", ");
+            } else {
+                display.innerHTML = "Seçilen Malzemeler: Klasik Waffle Hamuru";
+            }
+        }
+
+        /* --- 4. Modal Kodları --- */
+        function openModal() {
+            document.getElementById("bookingModal").classList.add("active");
+        }
+
+        function closeModal() {
+            document.getElementById("bookingModal").classList.remove("active");
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            alert("Rezervasyon talebiniz başarıyla alındı! Harika bir akşam olacak.");
+            closeModal();
+        }
+
+        /* --- 5. GELİŞMİŞ SİPARİŞ SİSTEMİ KODLARI --- */
+        let cart = [];
+        let totalCartPrice = 0;
+
+        function toggleSidebar() {
+            document.getElementById("ordersSidebar").classList.toggle("active");
+        }
+
+        function updateCardTotal(element) {
+            const card = element.closest('.card');
+            const basePrice = parseFloat(card.getAttribute('data-base-price'));
+            const portion = parseFloat(card.querySelector('.order-select').value);
+            const quantity = parseInt(card.querySelector('.order-input').value) || 1;
+            
+            const total = basePrice * portion * quantity;
+            card.querySelector('.live-total span').innerText = total + " ₺";
+        }
+
+        function addToCart(button, productName) {
+            const card = button.closest('.card');
+            const basePrice = parseFloat(card.getAttribute('data-base-price'));
+            const portionValue = card.querySelector('.order-select').value;
+            const portionText = portionValue === "1" ? "1 Porsiyon" : "1.5 Porsiyon";
+            const quantity = parseInt(card.querySelector('.order-input').value) || 1;
+            
+            const itemPrice = basePrice * parseFloat(portionValue) * quantity;
+            
+            const orderItem = {
+                name: productName,
+                portion: portionText,
+                qty: quantity,
+                price: itemPrice
+            };
+            
+            cart.push(orderItem);
+            totalCartPrice += itemPrice;
+            
+            updateCartUI();
+            
+            alert(`${quantity} adet [${portionText}] ${productName} başarıyla siparişlerinize eklendi!`);
+            document.getElementById("ordersSidebar").classList.add("active");
+        }
+
+        function updateCartUI() {
+            document.getElementById("nav-total").innerText = totalCartPrice + " ₺";
+            document.getElementById("sidebar-total").innerText = totalCartPrice + " ₺";
+            
+            const container = document.getElementById("cartItems");
+            if (cart.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-muted); text-align: center; margin-top: 20px;">Henüz sipariş eklenmedi.</p>`;
+                return;
+            }
+            
+            container.innerHTML = "";
+            cart.forEach((item, index) => {
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <span class="cart-item-title">${item.name}</span>
+                            <span style="color: var(--neon-waffle); font-weight: bold;">${item.price} ₺</span>
+                        </div>
+                        <div class="cart-item-details">
+                            Miktar: ${item.qty} adet | Porsiyon: ${item.portion}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function completeOrder() {
+            if(cart.length === 0) {
+                alert("Sepetinizde ürün bulunmamaktadır.");
+                return;
+            }
+            alert(`Siparişiniz onaylandı! Toplam Tutar: ${totalCartPrice} ₺. Afiyet olsun!`);
+            cart = [];
+            totalCartPrice = 0;
+            updateCartUI();
+            toggleSidebar();
+        }
+    </script>
+
+
+
+ 
+
+</body></html>
